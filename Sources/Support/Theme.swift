@@ -36,7 +36,7 @@ enum Theme {
     }
 
     static func tierSoft(_ tier: Tier) -> Color {
-        tier(tier).opacity(0.14)
+        Theme.tier(tier).opacity(0.14)
     }
 
     static func display(_ size: CGFloat, weight: Font.Weight = .heavy) -> Font {

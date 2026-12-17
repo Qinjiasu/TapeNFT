@@ -41,7 +41,8 @@ final class MarketStore: ObservableObject {
         lastError = nil
 
         let task = Task { [weak self] in
-            await self?.load()
+            guard let self else { return }
+            await self.load()
         }
         loadTask = task
         await task.value

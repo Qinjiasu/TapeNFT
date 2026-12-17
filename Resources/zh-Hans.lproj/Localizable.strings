@@ -17,6 +17,7 @@
 /* Market numbers */
 "Floor" = "地板价";
 "Listed" = "在售";
+"of %@" = "共 %@";
 "Listing rate" = "上架率";
 "Top offer" = "最高出价";
 "Supply" = "总流通";

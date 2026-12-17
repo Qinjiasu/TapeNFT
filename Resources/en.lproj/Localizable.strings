@@ -18,6 +18,7 @@
 /* Market numbers */
 "Floor" = "Floor";
 "Listed" = "Listed";
+"of %@" = "of %@";
 "Listing rate" = "Listing rate";
 "Top offer" = "Top offer";
 "Supply" = "Supply";

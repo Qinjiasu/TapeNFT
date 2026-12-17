@@ -130,7 +130,8 @@ struct GalleryView: View {
                      value: market.stats.map { Fmt.okb($0.floor) } ?? "—",
                      tint: Theme.accent2)
             StatTile(title: String(localized: "Listed"),
-                     value: market.stats.map { Fmt.count($0.listed) } ?? "—")
+                     value: market.stats.map { Fmt.count($0.listed) } ?? "—",
+                     caption: market.stats.map { String(format: String(localized: "of %@"), Fmt.count($0.supply)) })
             StatTile(title: String(localized: "Listing rate"),
                      value: market.stats.map { Fmt.percent($0.listingRate) } ?? "—",
                      tint: Theme.up)
@@ -243,9 +244,7 @@ struct GalleryView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(
                     RoundedRectangle(cornerRadius: 13, style: .continuous)
-                        .fill(filters.valuePicks
-                              ? LinearGradient(colors: [Theme.accent, Theme.accent2], startPoint: .leading, endPoint: .trailing)
-                              : LinearGradient(colors: [Theme.accent.opacity(0.14), Theme.accent.opacity(0.05)], startPoint: .leading, endPoint: .trailing))
+                        .fill(pickBackground)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 13, style: .continuous)
@@ -266,6 +265,17 @@ struct GalleryView: View {
                 Spacer(minLength: 0)
             }
         }
+    }
+
+    private var pickBackground: LinearGradient {
+        if filters.valuePicks {
+            return LinearGradient(colors: [Theme.accent, Theme.accent2],
+                                  startPoint: .leading,
+                                  endPoint: .trailing)
+        }
+        return LinearGradient(colors: [Theme.accent.opacity(0.14), Theme.accent.opacity(0.05)],
+                              startPoint: .leading,
+                              endPoint: .trailing)
     }
 
     // MARK: - Search & sort

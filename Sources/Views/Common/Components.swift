@@ -6,7 +6,7 @@ import UIKit
 struct TokenArtwork: View {
     let tokenID: Int
     let tier: Tier
-    var thumb: URL?
+    var thumb: URL? = nil
     var maxPixel: CGFloat = 420
     /// Fetching the full official artwork costs a big download, so only the screens the
     /// user opened on purpose (detail, portfolio) ask for it; the long grid stays light.

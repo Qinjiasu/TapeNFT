@@ -10,30 +10,7 @@ struct FloorBoardPoster: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 10) {
-                Text("𝕏")
-                    .font(.system(size: 15, weight: .black))
-                    .foregroundStyle(Color(hex: "120A12"))
-                    .frame(width: 30, height: 30)
-                    .background(Circle().fill(Theme.goldGradient))
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("TAPE NFT")
-                        .font(.system(size: 19, weight: .black, design: .rounded))
-                        .tracking(2.2)
-                        .foregroundStyle(.white)
-                    Text("TapeCode-Test1 · X Layer")
-                        .font(.system(size: 10, weight: .semibold, design: .rounded))
-                        .foregroundStyle(Color.white.opacity(0.62))
-                }
-                Spacer(minLength: 0)
-                Text("READ-ONLY ATLAS")
-                    .font(.system(size: 7.5, weight: .black, design: .rounded))
-                    .tracking(1.6)
-                    .foregroundStyle(Color(hex: "F3C56B"))
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 4)
-                    .overlay(Capsule().stroke(Color(hex: "F3C56B").opacity(0.5), lineWidth: 0.8))
-            }
+            headerRow
 
             Text("Attribute floors")
                 .font(.system(size: 12, weight: .bold, design: .rounded))
@@ -97,6 +74,33 @@ struct FloorBoardPoster: View {
                     .offset(x: 190, y: -250)
             }
         )
+    }
+
+    private var headerRow: some View {
+        HStack(alignment: .center, spacing: 10) {
+            Text("𝕏")
+                .font(.system(size: 15, weight: .black))
+                .foregroundStyle(Color(hex: "120A12"))
+                .frame(width: 30, height: 30)
+                .background(Circle().fill(Theme.goldGradient))
+            VStack(alignment: .leading, spacing: 1) {
+                Text("TAPE NFT")
+                    .font(.system(size: 19, weight: .black, design: .rounded))
+                    .tracking(2.2)
+                    .foregroundStyle(.white)
+                Text("TapeCode-Test1 · X Layer")
+                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                    .foregroundStyle(Color.white.opacity(0.62))
+            }
+            Spacer(minLength: 0)
+            Text("READ-ONLY ATLAS")
+                .font(.system(size: 7.5, weight: .black, design: .rounded))
+                .tracking(1.6)
+                .foregroundStyle(Color(hex: "F3C56B"))
+                .padding(.horizontal, 7)
+                .padding(.vertical, 4)
+                .overlay(Capsule().stroke(Color(hex: "F3C56B").opacity(0.5), lineWidth: 0.8))
+        }
     }
 
     private func metric(_ title: String, _ value: String) -> some View {

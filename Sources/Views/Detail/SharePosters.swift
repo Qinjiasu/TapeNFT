@@ -115,7 +115,7 @@ struct FloorBoardPoster: View {
         }
     }
 
-    private func floorColumn(title: String, floors: [Tier: Double], name: (Tier) -> String) -> some View {
+    private func floorColumn(title: String, floors: [Tier: Double], name: @escaping (Tier) -> String) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             Text(title)
                 .font(.system(size: 9, weight: .black, design: .rounded))

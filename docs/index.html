@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tape NFT · TapeCode-Test1 只读图鉴</title>
+<meta name="description" content="Tape NFT：TapeCode-Test1 on X Layer 的只读图鉴——7,000 枚头像与网表双维度稀有度、实时地板、错价捡漏与任意钱包的只读持仓查询。无内购、不连钱包。">
+<style>
+  :root { --bg:#0A0D13; --bg2:#101620; --card:#141A24; --line:#232C3A; --text:#F2F5FA; --muted:#8A93A4;
+          --gold:#F3C56B; --accent:#FF7A1A; --rose:#FB7185; --amber:#FBBF24; --violet:#C084FC; --blue:#60A5FA; --slate:#A8B4C6; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; background:radial-gradient(1200px 600px at 80% -10%, #2A1013 0%, var(--bg) 60%);
+         color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+         line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 0; }
+  .topbar { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+  .logo { width:40px; height:40px; border-radius:11px; overflow:hidden; border:1px solid rgba(243,197,107,.35); flex:0 0 auto; }
+  .logo img { width:100%; height:100%; display:block; object-fit:cover; }
+  .brand { font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); font-weight:800; }
+  .sub-brand { font-size:12px; color:var(--muted); }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; color:var(--accent);
+           background:rgba(255,122,26,.12); border:1px solid rgba(255,122,26,.34); border-radius:999px; padding:3px 11px; margin-bottom:14px; }
+  h1 { font-family:Georgia,"Songti SC",serif; font-size:40px; line-height:1.15; margin:0 0 8px; letter-spacing:.5px; }
+  h1 span { color:var(--gold); }
+  .lead { color:#C3CBD8; font-size:16px; margin:0 0 26px; }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:20px; color:var(--text); }
+  .tile span { font-size:12px; color:var(--muted); }
+  h2 { font-size:15px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:34px 0 12px; font-weight:800; }
+  ul.features { list-style:none; padding:0; margin:0; }
+  ul.features li { position:relative; padding:11px 0 11px 24px; border-bottom:1px solid rgba(35,44,58,.7); font-size:14.5px; color:#D5DCE6; }
+  ul.features li:before { content:""; position:absolute; left:4px; top:19px; width:7px; height:7px; border-radius:50%;
+                          background:var(--accent); box-shadow:0 0 10px rgba(255,122,26,.7); }
+  ul.features li b { color:#fff; font-weight:700; }
+  .ranks { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 4px; }
+  .rank { font-size:12px; font-weight:800; border-radius:999px; padding:4px 11px; border:1px solid; }
+  .r4 { color:var(--rose); border-color:rgba(251,113,133,.45); background:rgba(251,113,133,.12); }
+  .r3 { color:var(--amber); border-color:rgba(251,191,36,.45); background:rgba(251,191,36,.12); }
+  .r2 { color:var(--violet); border-color:rgba(192,132,252,.45); background:rgba(192,132,252,.12); }
+  .r1 { color:var(--blue); border-color:rgba(96,165,250,.45); background:rgba(96,165,250,.12); }
+  .r0 { color:var(--slate); border-color:rgba(168,180,198,.45); background:rgba(168,180,198,.12); }
+  .note { font-size:13px; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:24px 0; }
+  a.card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px;
+           padding:16px 18px; margin-bottom:10px; color:var(--text); transition:border-color .15s ease; }
+  a.card:hover { border-color:rgba(243,197,107,.5); }
+  a.card strong { display:block; font-size:15px; margin-bottom:3px; }
+  a.card span { font-size:13px; color:var(--muted); }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:16px; font-size:12.5px; color:var(--muted); }
+  footer a { color:var(--gold); text-decoration:none; font-weight:600; }
+  @media (prefers-color-scheme: light) {
+    body { background:radial-gradient(1200px 600px at 80% -10%, #FBE9DA 0%, #F4F6FA 60%); color:#0D1420; --card:#FFFFFF; --line:#E1E6EF; --muted:#5A6579; --text:#0D1420; }
+    .lead { color:#3B4759; }
+    ul.features li { color:#222C3B; border-bottom-color:rgba(225,230,239,.9); }
+    ul.features li b { color:#0D1420; }
+    .brand { color:#B45309; }
+    h1 span { color:#B45309; }
+    h2 { color:#B45309; }
+    footer a, a.card:hover { color:#B45309; }
+    footer { color:#5A6579; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="Tape NFT"></div>
+    <div>
+      <div class="brand">Tape NFT</div>
+      <div class="sub-brand" data-zh="TapeCode-Test1 · X Layer · 只读图鉴" data-en="TapeCode-Test1 · X Layer · read-only atlas">TapeCode-Test1 · X Layer · 只读图鉴</div>
+    </div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <span class="badge" data-zh="iOS 17+ · 纯只读 · 无内购 · 不连钱包" data-en="iOS 17+ · read-only · no IAP · no wallet">iOS 17+ · 纯只读 · 无内购 · 不连钱包</span>
+
+  <h1>Tape <span>NFT</span></h1>
+  <p class="lead" data-zh="把 7,000 枚 TapeCode-Test1 摊成一本图鉴：头像与网表两条稀有度轴一起看，地板价、在售、错价捡漏一眼扫过，还能查任意钱包里到底握了什么。"
+     data-en="Seven thousand TapeCode-Test1 avatars, laid out as one atlas: both rarity axes side by side, floors and asks at a glance, mispriced picks highlighted, and any wallet's holdings readable in a tap.">把 7,000 枚 TapeCode-Test1 摊成一本图鉴：头像与网表两条稀有度轴一起看，地板价、在售、错价捡漏一眼扫过，还能查任意钱包里到底握了什么。</p>
+
+  <div class="ranks">
+    <span class="rank r4" data-zh="独立设计 / 神话网表" data-en="Mythic">独立设计 / 神话网表</span>
+    <span class="rank r3" data-zh="传奇 / 传说网表" data-en="Legendary">传奇 / 传说网表</span>
+    <span class="rank r2" data-zh="史诗" data-en="Epic">史诗</span>
+    <span class="rank r1" data-zh="稀有" data-en="Rare">稀有</span>
+    <span class="rank r0" data-zh="普通" data-en="Common">普通</span>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><b>7,000</b><span data-zh="枚有效流通" data-en="live tokens">枚有效流通</span></div>
+    <div class="tile"><b>2 × 5</b><span data-zh="头像 / 网表 双维度五档" data-en="avatar × netlist rarity">头像 / 网表 双维度五档</span></div>
+    <div class="tile"><b>¥0</b><span data-zh="免费 · 无内购" data-en="free · no IAP">免费 · 无内购</span></div>
+  </div>
+
+  <h2 data-zh="能做什么" data-en="What it does">能做什么</h2>
+  <ul class="features">
+    <li data-zh="<b>全量图鉴</b>：7,000 枚内置稀有度表，头像与网表各自五档配色，编号搜索、排序与筛选随手用。"
+        data-en="<b>The whole atlas</b>: all 7,000 tokens with their rarity table baked in, both five-colour axes, number search, sort and filters."><b>全量图鉴</b>：7,000 枚内置稀有度表，头像与网表各自五档配色，编号搜索、排序与筛选随手用。</li>
+    <li data-zh="<b>实时行情</b>：地板价、在售数、上架率、最高出价，以及头像与网表各档的实时地板。"
+        data-en="<b>Live market</b>: floor, listed count, listing rate, top offer, plus a live floor for every avatar and netlist tier."><b>实时行情</b>：地板价、在售数、上架率、最高出价，以及头像与网表各档的实时地板。</li>
+    <li data-zh="<b>错价捡漏</b>：普通头像配高档网表、双重稀有、贴地价高 NAND，一键筛出并标出理由。"
+        data-en="<b>Value picks</b>: common avatar on a high-tier netlist, double rares, and near-floor tokens with a heavy netlist — each with its reason."><b>错价捡漏</b>：普通头像配高档网表、双重稀有、贴地价高 NAND，一键筛出并标出理由。</li>
+    <li data-zh="<b>成交动态</b>：最近的成交与最新上架，点到地址就能查这个钱包的持仓。"
+        data-en="<b>Activity</b>: recent sales and the freshest asks — tap any address to read that wallet's holdings."><b>成交动态</b>：最近的成交与最新上架，点到地址就能查这个钱包的持仓。</li>
+    <li data-zh="<b>只读持仓</b>：输入任意 EVM 地址，从链上读出它持有的每一枚，按稀有度分层、按同档地板估算总值。"
+        data-en="<b>Read-only holdings</b>: type any EVM address and the app reads every token it holds from the chain, grouped by rarity and estimated at tier floors."><b>只读持仓</b>：输入任意 EVM 地址，从链上读出它持有的每一枚，按稀有度分层、按同档地板估算总值。</li>
+    <li data-zh="<b>分享图</b>：一键生成 1080 × 1350 的「属性地板图」和单枚「稀有度纪念卡」，带 @Qgg1688 水印。"
+        data-en="<b>Share cards</b>: a 1080 × 1350 attribute-floor poster and a per-token rarity card, watermarked @Qgg1688."><b>分享图</b>：一键生成 1080 × 1350 的「属性地板图」和单枚「稀有度纪念卡」，带 @Qgg1688 水印。</li>
+    <li data-zh="<b>白天 / 晚上与中英双语</b>：跟随系统或一键切换，界面中英双语。"
+        data-en="<b>Day / night and two languages</b>: follow the system or switch by hand, in Chinese and English."><b>白天 / 晚上与中英双语</b>：跟随系统或一键切换，界面中英双语。</li>
+  </ul>
+
+  <div class="note" data-zh="Tape NFT 是只读工具：不连钱包、不接 WalletConnect、不签名、不下单、不购买，也没有任何指向市场或代币销售的外链。持有 NFT 不会解锁任何功能。"
+       data-en="Tape NFT is read-only: no wallet connection, no WalletConnect, no signatures, no orders, no purchases, and no links to any marketplace or token sale. Holding a token unlocks nothing.">Tape NFT 是只读工具：不连钱包、不接 WalletConnect、不签名、不下单、不购买，也没有任何指向市场或代币销售的外链。持有 NFT 不会解锁任何功能。</div>
+
+  <h2 data-zh="数据来自哪里" data-en="Where the data comes from">数据来自哪里</h2>
+  <ul class="features">
+    <li data-zh="稀有度与图片：集合官方 tokenURI 元数据，构建时固化进 App（7,000 枚）。"
+        data-en="Rarity and artwork: the collection's official tokenURI metadata, baked into the app at build time (7,000 tokens).">稀有度与图片：集合官方 tokenURI 元数据，构建时固化进 App（7,000 枚）。</li>
+    <li data-zh="价格与在售：OKX Web3 公开二级市场接口，只读拉取。"
+        data-en="Prices and asks: the public OKX Web3 secondary-market feed, read only.">价格与在售：OKX Web3 公开二级市场接口，只读拉取。</li>
+    <li data-zh="持仓归属：X Layer 链上通过 Multicall3 调 ownerOf 读取。"
+        data-en="Ownership: ownerOf calls on X Layer through Multicall3.">持仓归属：X Layer 链上通过 Multicall3 调 ownerOf 读取。</li>
+  </ul>
+
+  <a class="card" href="privacy-policy.html">
+    <strong data-zh="隐私政策" data-en="Privacy policy">隐私政策</strong>
+    <span data-zh="Tape NFT 收集（以及完全不收集）哪些数据" data-en="What Tape NFT does — and does not — collect">Tape NFT 收集（以及完全不收集）哪些数据</span>
+  </a>
+  <a class="card" href="support.html">
+    <strong data-zh="技术支持" data-en="Technical support">技术支持</strong>
+    <span data-zh="常见问题、只读说明、数据刷新与联系方式" data-en="FAQ, read-only notes, refresh behaviour and contact">常见问题、只读说明、数据刷新与联系方式</span>
+  </a>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · 作者" data-en="© 2026 xiangqin cao · creator">© 2026 曹相勤 · 作者</span>
+    <a href="https://x.com/Qgg1688">@Qgg1688</a> ·
+    <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a>
+    <br>
+    <span data-zh="TapeCode-Test1 为 X Layer 上的第三方合集；本页为非官方、非商业的只读展示。" data-en="TapeCode-Test1 is a third-party collection on X Layer; this is an unofficial, non-commercial read-only viewer.">TapeCode-Test1 为 X Layer 上的第三方合集；本页为非官方、非商业的只读展示。</span>
+  </footer>
+</div>
+<script>
+(function () {
+  var zh = document.documentElement.getAttribute('lang') === 'zh-CN';
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('tapenft.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('tapenft.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>

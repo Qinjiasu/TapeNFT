@@ -1,0 +1,163 @@
+/*
+  Tape NFT — 简体中文 (zh-Hans)
+  键是 App 里的英文原文；值是在中文设备上显示的文字。
+*/
+
+/* Tab bar & headers */
+"Gallery" = "图鉴";
+"Activity" = "动态";
+"Portfolio" = "仓位";
+"Settings" = "设置";
+"TapeCode-Test1 · X Layer · 7,000 avatars" = "TapeCode-Test1 · X Layer · 7,000 枚头像";
+"Completed sales and the newest asks" = "最近成交与最新上架";
+"Read-only holdings lookup" = "只读持仓查询";
+"Appearance, creator and the read-only rules" = "外观、作者与只读约定";
+"Follow @Qgg1688" = "关注 @Qgg1688";
+"Follow @Qgg1688 on X" = "在 X 关注 @Qgg1688";
+
+/* Market numbers */
+"Floor" = "地板价";
+"Listed" = "在售";
+"Listing rate" = "上架率";
+"Top offer" = "最高出价";
+"Supply" = "总流通";
+"Holders" = "持有人";
+"Estimated value" = "估算总值";
+"Not listed" = "未上架";
+"Ask" = "在售价";
+"Rarity" = "稀有度";
+"Rarity rank" = "稀有度排名";
+"OpenRarity rank" = "OpenRarity 排名";
+"Avatar tier" = "头像稀有度";
+"Netlist tier" = "网表稀有度";
+"Netlist edition" = "网表编号";
+"NAND gates" = "NAND 门数";
+"Latch bits" = "LATCH 位";
+"Tier floor estimate" = "按同档地板估算";
+"Estimated value uses the asking price for listed tokens and the tier floor for the rest. It is a read-only estimate, not an offer, and not financial advice." = "估算总值：在售的按在售价，其余按同档地板价。仅为只读估算，不构成报价或投资建议。";
+
+/* Rarity tiers */
+"Common" = "普通";
+"Rare" = "稀有";
+"Epic" = "史诗";
+"Legendary" = "传奇";
+"Mythic" = "独立设计";
+"Common tier" = "普通档";
+"Rare tier" = "稀有档";
+"Epic tier" = "史诗档";
+"Legendary tier" = "传说档";
+"Mythic tier" = "神话档";
+"Double rare" = "双重稀有";
+"Avatar" = "头像";
+"Netlist" = "网表";
+"Avatar floors" = "头像各档地板";
+"Netlist floors" = "网表各档地板";
+"Attribute floors" = "属性地板";
+"Market" = "行情";
+"%lld tokens share it" = "%lld 枚共用";
+
+/* Gallery filters */
+"All" = "全部";
+"Listed only" = "仅看在售";
+"High NAND" = "高 NAND";
+"Value picks" = "错价捡漏";
+"Common avatar with a high-tier netlist · double rare · near floor with high NAND" = "普通头像配高档网表 · 双重稀有 · 贴地价高 NAND";
+"Common avatar · %@ netlist" = "普通头像·%@网表";
+"Common avatar · Mythic netlist" = "普通头像·神话网表";
+"NAND %lld" = "NAND %lld 门";
+"Search token number" = "搜索编号";
+"Sort" = "排序";
+"Price: low to high" = "价格从低到高";
+"Price: high to low" = "价格从高到低";
+"Newest listed" = "最新上架优先";
+"Most NAND gates" = "NAND 门数优先";
+"Best rarity rank" = "稀有度排名优先";
+"Token number" = "编号顺序";
+"%lld shown of %lld" = "显示 %lld / %lld";
+"%lld picks" = "%lld 枚捡漏";
+"Load 90 more" = "再加载 90 枚";
+"End of the list" = "已经到底了";
+"Nothing matches these filters" = "没有符合条件的藏品";
+"Turn off “Listed only” or clear the rarity chips to see the whole atlas." = "关掉「仅看在售」或清空稀有度筛选，就能看到完整图鉴。";
+"Loading…" = "加载中…";
+
+/* Activity */
+"Sales" = "成交";
+"New listings" = "最新上架";
+"Buyer" = "买家";
+"No market data yet" = "还没有行情数据";
+"Nothing here yet" = "暂时没有内容";
+"The feed refreshes every time you pull down." = "下拉即可刷新。";
+"Sales come from the public OKX Web3 feed; ownership comes from the X Layer chain. Addresses open a read-only holdings lookup." = "成交来自 OKX Web3 公开接口，归属来自 X Layer 链上。点击地址可直接查询持仓。";
+
+/* Portfolio */
+"Watch any wallet" = "关注任意钱包";
+"Wallet address" = "钱包地址";
+"Look up" = "查询";
+"Example address" = "示例地址";
+"Save" = "保存";
+"Remove" = "移除";
+"Holdings" = "持仓";
+"No TapeCode-Test1 in this wallet" = "这个钱包里没有 TapeCode-Test1";
+"Checked at %@" = "查询于 %@";
+"Reading the chain…" = "正在读取链上…";
+"Enter a 0x address with 40 hex characters." = "请输入 0x 开头的 40 位十六进制地址。";
+"Type an address or tap the example. The lookup reads ownership from the chain and never connects a wallet." = "输入地址或点「示例地址」。查询只从链上读归属，绝不连接钱包。";
+"On-chain owner" = "链上持有人";
+"Owner" = "持有人";
+"Read straight from the contract with ownerOf — the app holds no key and can move nothing." = "直接用 ownerOf 从合约读取——App 不持私钥，动不了任何东西。";
+
+/* Detail & sharing */
+"Close" = "关闭";
+"Share" = "分享";
+"Share the floor board" = "分享属性地板图";
+"Share this token card" = "分享这枚纪念卡";
+"Tape NFT · attribute floors" = "Tape NFT · 属性地板";
+"Tape NFT · rarity card" = "Tape NFT · 稀有度纪念卡";
+"Tape NFT · read-only atlas" = "Tape NFT · 只读图鉴";
+"A 1080 × 1350 picture with both five-tier floor rows, the floor price and the collection stats. Watermarked with @Qgg1688." = "1080 × 1350 的分享图：两行五档地板、集合地板价与关键统计，带 @Qgg1688 水印。";
+"The board is still loading" = "行情还在加载";
+"Pull the gallery down to refresh the market, then try again." = "到图鉴页下拉刷新行情后再试。";
+"Read-only. This app shows public market data and never places, cancels or signs an order." = "只读。本 App 只展示公开行情，绝不下单、撤单或签名。";
+
+/* Settings */
+"Appearance" = "外观";
+"System" = "跟随系统";
+"Light" = "白天";
+"Dark" = "晚上";
+"Switch to light mode" = "切换到白天模式";
+"Switch to dark mode" = "切换到晚上模式";
+"Follow the system, or pin day / night. The header ☀️ / 🌙 switches with one tap." = "可跟随系统，也可固定白天或晚上。顶栏 ☀️ / 🌙 一键切换。";
+"Creator" = "作者";
+"Tape NFT · a read-only atlas for TapeCode-Test1" = "Tape NFT · TapeCode-Test1 只读图鉴";
+"Recommend to a friend" = "推荐给朋友";
+"Support the app" = "支持这个 App";
+"Rate Tape NFT" = "给 Tape NFT 评分";
+"A rating helps more collectors find the atlas." = "给个评分，能让更多藏家看到这本图鉴。";
+"Read-only by design" = "天生只读";
+"No wallet connection, no WalletConnect, no key or seed phrase anywhere in the app." = "不连钱包、不接 WalletConnect，App 里没有任何私钥或助记词。";
+"Nothing can be signed, minted, bought, sold or transferred from here." = "这里不能签名、铸造、买入、卖出或转移任何东西。";
+"No in-app purchase and no link to any marketplace or token sale." = "没有内购，也没有任何指向市场或代币销售的链接。";
+"Holding a token unlocks nothing; every feature is free for everyone." = "持有 NFT 不解锁任何功能，所有功能对所有人免费。";
+"Only public data is read: the OKX Web3 market feed and the X Layer chain." = "只读取公开数据：OKX Web3 市场接口与 X Layer 链上状态。";
+"About" = "关于";
+"Version" = "版本";
+"Rarity table" = "稀有度数据生成时间";
+"Privacy policy" = "隐私政策";
+"Technical support" = "技术支持";
+"TapeCode-Test1 is a third-party collection on X Layer. This is an unofficial, non-commercial viewer: artwork and names belong to their creators, and the app claims no affiliation with the collection or any marketplace." = "TapeCode-Test1 是 X Layer 上的第三方合集。本 App 为个人非商业只读视图：图片与名称归创作者所有，与合集方及任何市场均无关联。";
+"Tape NFT — a read-only atlas for TapeCode-Test1 on X Layer: floors, both rarity axes and any wallet's holdings. https://qinjiasu.github.io/TapeNFT/" = "Tape NFT——X Layer 上 TapeCode-Test1 的只读图鉴：地板价、双维度稀有度，还能查任意钱包的持仓。https://qinjiasu.github.io/TapeNFT/";
+
+/* Errors */
+"Pull down to try again." = "下拉重试。";
+"The market answered with HTTP %lld." = "市场接口返回 HTTP %lld。";
+"The market sent something this app could not read." = "市场接口返回了无法解析的内容。";
+"X Layer RPC answered with HTTP %lld." = "X Layer RPC 返回 HTTP %lld。";
+"X Layer RPC sent something this app could not read." = "X Layer RPC 返回了无法解析的内容。";
+"The chain rejected the read." = "链上拒绝了这次读取。";
+
+/* Other */
+"Any EVM address. Nothing is signed, nothing leaves your phone except the address you type." = "任意 EVM 地址。不签名、不连钱包，除了你输入的地址，什么都不外传。";
+"Read-only atlas · no wallet, no orders, no purchases. Prices come from the public OKX Web3 market feed and ownership from the X Layer chain." = "只读图鉴 · 不连钱包、不下单、不购买。价格来自 OKX Web3 公开市场，归属来自 X Layer 链上。";
+"TapeCode-Test1 · X Layer" = "TapeCode-Test1 · X Layer";
+

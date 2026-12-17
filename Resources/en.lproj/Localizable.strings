@@ -1,0 +1,164 @@
+/*
+  Tape NFT — English (base).
+  Keys are the English source text; values keep them explicit so an English
+  device reads the same strings even if the base localisation is skipped.
+*/
+
+/* Tab bar & headers */
+"Gallery" = "Gallery";
+"Activity" = "Activity";
+"Portfolio" = "Portfolio";
+"Settings" = "Settings";
+"TapeCode-Test1 · X Layer · 7,000 avatars" = "TapeCode-Test1 · X Layer · 7,000 avatars";
+"Completed sales and the newest asks" = "Completed sales and the newest asks";
+"Read-only holdings lookup" = "Read-only holdings lookup";
+"Appearance, creator and the read-only rules" = "Appearance, creator and the read-only rules";
+"Follow @Qgg1688" = "Follow @Qgg1688";
+"Follow @Qgg1688 on X" = "Follow @Qgg1688 on X";
+
+/* Market numbers */
+"Floor" = "Floor";
+"Listed" = "Listed";
+"Listing rate" = "Listing rate";
+"Top offer" = "Top offer";
+"Supply" = "Supply";
+"Holders" = "Holders";
+"Estimated value" = "Estimated value";
+"Not listed" = "Not listed";
+"Ask" = "Ask";
+"Rarity" = "Rarity";
+"Rarity rank" = "Rarity rank";
+"OpenRarity rank" = "OpenRarity rank";
+"Avatar tier" = "Avatar tier";
+"Netlist tier" = "Netlist tier";
+"Netlist edition" = "Netlist edition";
+"NAND gates" = "NAND gates";
+"Latch bits" = "Latch bits";
+"Tier floor estimate" = "Tier floor estimate";
+"Estimated value uses the asking price for listed tokens and the tier floor for the rest. It is a read-only estimate, not an offer, and not financial advice." = "Estimated value uses the asking price for listed tokens and the tier floor for the rest. It is a read-only estimate, not an offer, and not financial advice.";
+
+/* Rarity tiers */
+"Common" = "Common";
+"Rare" = "Rare";
+"Epic" = "Epic";
+"Legendary" = "Legendary";
+"Mythic" = "Mythic";
+"Common tier" = "Common tier";
+"Rare tier" = "Rare tier";
+"Epic tier" = "Epic tier";
+"Legendary tier" = "Legendary tier";
+"Mythic tier" = "Mythic tier";
+"Double rare" = "Double rare";
+"Avatar" = "Avatar";
+"Netlist" = "Netlist";
+"Avatar floors" = "Avatar floors";
+"Netlist floors" = "Netlist floors";
+"Attribute floors" = "Attribute floors";
+"Market" = "Market";
+"%lld tokens share it" = "%lld tokens share it";
+
+/* Gallery filters */
+"All" = "All";
+"Listed only" = "Listed only";
+"High NAND" = "High NAND";
+"Value picks" = "Value picks";
+"Common avatar with a high-tier netlist · double rare · near floor with high NAND" = "Common avatar with a high-tier netlist · double rare · near floor with high NAND";
+"Common avatar · %@ netlist" = "Common avatar · %@ netlist";
+"Common avatar · Mythic netlist" = "Common avatar · Mythic netlist";
+"NAND %lld" = "NAND %lld";
+"Search token number" = "Search token number";
+"Sort" = "Sort";
+"Price: low to high" = "Price: low to high";
+"Price: high to low" = "Price: high to low";
+"Newest listed" = "Newest listed";
+"Most NAND gates" = "Most NAND gates";
+"Best rarity rank" = "Best rarity rank";
+"Token number" = "Token number";
+"%lld shown of %lld" = "%lld shown of %lld";
+"%lld picks" = "%lld picks";
+"Load 90 more" = "Load 90 more";
+"End of the list" = "End of the list";
+"Nothing matches these filters" = "Nothing matches these filters";
+"Turn off “Listed only” or clear the rarity chips to see the whole atlas." = "Turn off “Listed only” or clear the rarity chips to see the whole atlas.";
+"Loading…" = "Loading…";
+
+/* Activity */
+"Sales" = "Sales";
+"New listings" = "New listings";
+"Buyer" = "Buyer";
+"No market data yet" = "No market data yet";
+"Nothing here yet" = "Nothing here yet";
+"The feed refreshes every time you pull down." = "The feed refreshes every time you pull down.";
+"Sales come from the public OKX Web3 feed; ownership comes from the X Layer chain. Addresses open a read-only holdings lookup." = "Sales come from the public OKX Web3 feed; ownership comes from the X Layer chain. Addresses open a read-only holdings lookup.";
+
+/* Portfolio */
+"Watch any wallet" = "Watch any wallet";
+"Wallet address" = "Wallet address";
+"Look up" = "Look up";
+"Example address" = "Example address";
+"Save" = "Save";
+"Remove" = "Remove";
+"Holdings" = "Holdings";
+"No TapeCode-Test1 in this wallet" = "No TapeCode-Test1 in this wallet";
+"Checked at %@" = "Checked at %@";
+"Reading the chain…" = "Reading the chain…";
+"Enter a 0x address with 40 hex characters." = "Enter a 0x address with 40 hex characters.";
+"Type an address or tap the example. The lookup reads ownership from the chain and never connects a wallet." = "Type an address or tap the example. The lookup reads ownership from the chain and never connects a wallet.";
+"On-chain owner" = "On-chain owner";
+"Owner" = "Owner";
+"Read straight from the contract with ownerOf — the app holds no key and can move nothing." = "Read straight from the contract with ownerOf — the app holds no key and can move nothing.";
+
+/* Detail & sharing */
+"Close" = "Close";
+"Share" = "Share";
+"Share the floor board" = "Share the floor board";
+"Share this token card" = "Share this token card";
+"Tape NFT · attribute floors" = "Tape NFT · attribute floors";
+"Tape NFT · rarity card" = "Tape NFT · rarity card";
+"Tape NFT · read-only atlas" = "Tape NFT · read-only atlas";
+"A 1080 × 1350 picture with both five-tier floor rows, the floor price and the collection stats. Watermarked with @Qgg1688." = "A 1080 × 1350 picture with both five-tier floor rows, the floor price and the collection stats. Watermarked with @Qgg1688.";
+"The board is still loading" = "The board is still loading";
+"Pull the gallery down to refresh the market, then try again." = "Pull the gallery down to refresh the market, then try again.";
+"Read-only. This app shows public market data and never places, cancels or signs an order." = "Read-only. This app shows public market data and never places, cancels or signs an order.";
+
+/* Settings */
+"Appearance" = "Appearance";
+"System" = "System";
+"Light" = "Light";
+"Dark" = "Dark";
+"Switch to light mode" = "Switch to light mode";
+"Switch to dark mode" = "Switch to dark mode";
+"Follow the system, or pin day / night. The header ☀️ / 🌙 switches with one tap." = "Follow the system, or pin day / night. The header ☀️ / 🌙 switches with one tap.";
+"Creator" = "Creator";
+"Tape NFT · a read-only atlas for TapeCode-Test1" = "Tape NFT · a read-only atlas for TapeCode-Test1";
+"Recommend to a friend" = "Recommend to a friend";
+"Support the app" = "Support the app";
+"Rate Tape NFT" = "Rate Tape NFT";
+"A rating helps more collectors find the atlas." = "A rating helps more collectors find the atlas.";
+"Read-only by design" = "Read-only by design";
+"No wallet connection, no WalletConnect, no key or seed phrase anywhere in the app." = "No wallet connection, no WalletConnect, no key or seed phrase anywhere in the app.";
+"Nothing can be signed, minted, bought, sold or transferred from here." = "Nothing can be signed, minted, bought, sold or transferred from here.";
+"No in-app purchase and no link to any marketplace or token sale." = "No in-app purchase and no link to any marketplace or token sale.";
+"Holding a token unlocks nothing; every feature is free for everyone." = "Holding a token unlocks nothing; every feature is free for everyone.";
+"Only public data is read: the OKX Web3 market feed and the X Layer chain." = "Only public data is read: the OKX Web3 market feed and the X Layer chain.";
+"About" = "About";
+"Version" = "Version";
+"Rarity table" = "Rarity table";
+"Privacy policy" = "Privacy policy";
+"Technical support" = "Technical support";
+"TapeCode-Test1 is a third-party collection on X Layer. This is an unofficial, non-commercial viewer: artwork and names belong to their creators, and the app claims no affiliation with the collection or any marketplace." = "TapeCode-Test1 is a third-party collection on X Layer. This is an unofficial, non-commercial viewer: artwork and names belong to their creators, and the app claims no affiliation with the collection or any marketplace.";
+"Tape NFT — a read-only atlas for TapeCode-Test1 on X Layer: floors, both rarity axes and any wallet's holdings. https://qinjiasu.github.io/TapeNFT/" = "Tape NFT — a read-only atlas for TapeCode-Test1 on X Layer: floors, both rarity axes and any wallet's holdings. https://qinjiasu.github.io/TapeNFT/";
+
+/* Errors */
+"Pull down to try again." = "Pull down to try again.";
+"The market answered with HTTP %lld." = "The market answered with HTTP %lld.";
+"The market sent something this app could not read." = "The market sent something this app could not read.";
+"X Layer RPC answered with HTTP %lld." = "X Layer RPC answered with HTTP %lld.";
+"X Layer RPC sent something this app could not read." = "X Layer RPC sent something this app could not read.";
+"The chain rejected the read." = "The chain rejected the read.";
+
+/* Other */
+"Any EVM address. Nothing is signed, nothing leaves your phone except the address you type." = "Any EVM address. Nothing is signed, nothing leaves your phone except the address you type.";
+"Read-only atlas · no wallet, no orders, no purchases. Prices come from the public OKX Web3 market feed and ownership from the X Layer chain." = "Read-only atlas · no wallet, no orders, no purchases. Prices come from the public OKX Web3 market feed and ownership from the X Layer chain.";
+"TapeCode-Test1 · X Layer" = "TapeCode-Test1 · X Layer";
+

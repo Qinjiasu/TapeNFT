@@ -4,7 +4,6 @@ import SwiftUI
 /// switch and the atlas grid. Everything on it is a read-only view of public data.
 struct GalleryView: View {
     @EnvironmentObject private var market: MarketStore
-    @EnvironmentObject private var router: AppRouter
 
     @State private var filters = GalleryFilters()
     @State private var rows: [GalleryRow] = []

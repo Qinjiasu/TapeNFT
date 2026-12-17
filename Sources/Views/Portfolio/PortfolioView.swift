@@ -279,7 +279,8 @@ struct PortfolioView: View {
                                     TokenArtwork(tokenID: tokenID,
                                                  tier: token.tier,
                                                  thumb: listing?.thumb,
-                                                 maxPixel: 320)
+                                                 maxPixel: 320,
+                                                 allowArtwork: true)
                                 }
                                 .aspectRatio(1, contentMode: .fit)
                                 .clipped()

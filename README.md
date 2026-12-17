@@ -80,4 +80,4 @@ TapeNFT/
 
 - `main` 只放工程源码；`gh-pages` 放 `docs/` 的内容（另带 `.nojekyll`）。
 - 官网三页：<https://qinjiasu.github.io/TapeNFT/>、`/privacy-policy.html`、`/support.html`。
-- `.github/workflows/build.yml` 每次 push 用 `xcodegen` + `xcodebuild`（无签名）做一次编译校验。
+- 本仓库不放自己的 CI：签名与上传沿用 `Qinjiasu/ValuesCalc` 的统一打包流水线（目前列表里还没有 TapeNFT，加进去之前请在 Mac 上手动 `xcodebuild` 验证一次）。

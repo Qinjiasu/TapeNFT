@@ -9,7 +9,6 @@
 "Portfolio" = "仓位";
 "Settings" = "设置";
 "TapeCode-Test1 · X Layer · 7,000 avatars" = "TapeCode-Test1 · X Layer · 7,000 枚头像";
-"Completed sales and the newest asks" = "最近成交与最新上架";
 "Read-only holdings lookup" = "只读持仓查询";
 "Appearance, creator and the read-only rules" = "外观、作者与只读约定";
 "Follow @Qgg1688" = "关注 @Qgg1688";
@@ -82,13 +81,19 @@
 "Loading…" = "加载中…";
 
 /* Activity */
-"Sales" = "成交";
-"New listings" = "最新上架";
-"Buyer" = "买家";
+"Newest asks" = "最新上架";
+"Ownership moves" = "归属变化";
+"Fresh asks and observed ownership moves" = "最新上架与观察到的归属变化";
+"Nothing listed yet" = "暂时没有在售";
 "No market data yet" = "还没有行情数据";
-"Nothing here yet" = "暂时没有内容";
-"The feed refreshes every time you pull down." = "下拉即可刷新。";
-"Sales come from the public OKX Web3 feed; ownership comes from the X Layer chain. Addresses open a read-only holdings lookup." = "成交来自 OKX Web3 公开接口，归属来自 X Layer 链上。点击地址可直接查询持仓。";
+"Sweeping all 7,000 tokens…" = "正在扫描全部 7,000 枚…";
+"No moves observed yet" = "还没有观察到归属变化";
+"The app compares each ownership sweep with the one before it. The first sweep only records who holds what — a change shows up after the next one." = "App 会把每次全量归属扫描和上一次对比。第一次只记录谁持有什么，下一次扫描后才会出现变化。";
+"Wallet to wallet" = "钱包间转移";
+"Listed on the market" = "上架到市场";
+"Bought on the market" = "经市场成交";
+"Pull down to try again." = "下拉重试。";
+"Asks come from the public OKX Web3 feed; ownership comes from the X Layer chain. Tap an address to look up what that wallet holds — read-only, no wallet connection." = "在售来自 OKX Web3 公开接口，归属来自 X Layer 链上。点击地址可只读查询该钱包的持仓——不连钱包。";
 
 /* Portfolio */
 "Watch any wallet" = "关注任意钱包";
@@ -149,7 +154,6 @@
 "Tape NFT — a read-only atlas for TapeCode-Test1 on X Layer: floors, both rarity axes and any wallet's holdings. https://qinjiasu.github.io/TapeNFT/" = "Tape NFT——X Layer 上 TapeCode-Test1 的只读图鉴：地板价、双维度稀有度，还能查任意钱包的持仓。https://qinjiasu.github.io/TapeNFT/";
 
 /* Errors */
-"Pull down to try again." = "下拉重试。";
 "The market answered with HTTP %lld." = "市场接口返回 HTTP %lld。";
 "The market sent something this app could not read." = "市场接口返回了无法解析的内容。";
 "X Layer RPC answered with HTTP %lld." = "X Layer RPC 返回 HTTP %lld。";

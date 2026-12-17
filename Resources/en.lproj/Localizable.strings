@@ -10,7 +10,6 @@
 "Portfolio" = "Portfolio";
 "Settings" = "Settings";
 "TapeCode-Test1 · X Layer · 7,000 avatars" = "TapeCode-Test1 · X Layer · 7,000 avatars";
-"Completed sales and the newest asks" = "Completed sales and the newest asks";
 "Read-only holdings lookup" = "Read-only holdings lookup";
 "Appearance, creator and the read-only rules" = "Appearance, creator and the read-only rules";
 "Follow @Qgg1688" = "Follow @Qgg1688";
@@ -83,13 +82,19 @@
 "Loading…" = "Loading…";
 
 /* Activity */
-"Sales" = "Sales";
-"New listings" = "New listings";
-"Buyer" = "Buyer";
+"Newest asks" = "Newest asks";
+"Ownership moves" = "Ownership moves";
+"Fresh asks and observed ownership moves" = "Fresh asks and observed ownership moves";
+"Nothing listed yet" = "Nothing listed yet";
 "No market data yet" = "No market data yet";
-"Nothing here yet" = "Nothing here yet";
-"The feed refreshes every time you pull down." = "The feed refreshes every time you pull down.";
-"Sales come from the public OKX Web3 feed; ownership comes from the X Layer chain. Addresses open a read-only holdings lookup." = "Sales come from the public OKX Web3 feed; ownership comes from the X Layer chain. Addresses open a read-only holdings lookup.";
+"Sweeping all 7,000 tokens…" = "Sweeping all 7,000 tokens…";
+"No moves observed yet" = "No moves observed yet";
+"The app compares each ownership sweep with the one before it. The first sweep only records who holds what — a change shows up after the next one." = "The app compares each ownership sweep with the one before it. The first sweep only records who holds what — a change shows up after the next one.";
+"Wallet to wallet" = "Wallet to wallet";
+"Listed on the market" = "Listed on the market";
+"Bought on the market" = "Bought on the market";
+"Pull down to try again." = "Pull down to try again.";
+"Asks come from the public OKX Web3 feed; ownership comes from the X Layer chain. Tap an address to look up what that wallet holds — read-only, no wallet connection." = "Asks come from the public OKX Web3 feed; ownership comes from the X Layer chain. Tap an address to look up what that wallet holds — read-only, no wallet connection.";
 
 /* Portfolio */
 "Watch any wallet" = "Watch any wallet";
@@ -150,7 +155,6 @@
 "Tape NFT — a read-only atlas for TapeCode-Test1 on X Layer: floors, both rarity axes and any wallet's holdings. https://qinjiasu.github.io/TapeNFT/" = "Tape NFT — a read-only atlas for TapeCode-Test1 on X Layer: floors, both rarity axes and any wallet's holdings. https://qinjiasu.github.io/TapeNFT/";
 
 /* Errors */
-"Pull down to try again." = "Pull down to try again.";
 "The market answered with HTTP %lld." = "The market answered with HTTP %lld.";
 "The market sent something this app could not read." = "The market sent something this app could not read.";
 "X Layer RPC answered with HTTP %lld." = "X Layer RPC answered with HTTP %lld.";

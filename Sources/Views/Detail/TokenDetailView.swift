@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// One token, opened from the atlas: artwork, both rarities, the ask, the on-chain owner
 /// and a shareable card. Nothing here can buy, bid or connect anything.
@@ -72,7 +73,7 @@ struct TokenDetailView: View {
     private var hero: some View {
         ZStack {
             Rectangle().fill(Theme.card3)
-            TokenArtwork(tokenID: token.id, tier: token.tier, thumb: liveListing?.thumb, maxPixel: 900)
+            TokenArtwork(tokenID: token.id, tier: token.tier, thumb: liveListing?.thumb, maxPixel: 900, allowArtwork: true)
         }
         .aspectRatio(1, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))

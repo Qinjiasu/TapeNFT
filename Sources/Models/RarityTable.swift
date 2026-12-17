@@ -19,8 +19,9 @@ struct NetlistGroup: Hashable {
 /// the official artwork hash of each token.
 ///
 /// Everything here is read-only and baked into the app at build time from the official
-/// metadata host, so the atlas still browses with no network at all.
-final class RarityTable {
+/// metadata host, so the atlas still browses with no network at all. Nothing mutates after
+/// `init`, which is why it can be shared across actors safely.
+final class RarityTable: @unchecked Sendable {
     static let shared = RarityTable()
 
     let supply: Int

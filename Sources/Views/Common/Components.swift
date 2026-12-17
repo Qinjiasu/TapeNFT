@@ -8,6 +8,9 @@ struct TokenArtwork: View {
     let tier: Tier
     var thumb: URL?
     var maxPixel: CGFloat = 420
+    /// Fetching the full official artwork costs a big download, so only the screens the
+    /// user opened on purpose (detail, portfolio) ask for it; the long grid stays light.
+    var allowArtwork = false
 
     @State private var image: UIImage?
 
@@ -71,6 +74,7 @@ struct TokenArtwork: View {
             withAnimation(.easeOut(duration: 0.18)) { image = loaded }
             return
         }
+        guard allowArtwork else { return }
         if let loaded = await ArtworkLoader.shared.artwork(tokenID: tokenID, maxPixel: maxPixel) {
             withAnimation(.easeOut(duration: 0.18)) { image = loaded }
         }

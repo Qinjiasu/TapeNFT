@@ -28,6 +28,8 @@ actor ChainClient {
     static let rpcURL = URL(string: "https://rpc.xlayer.tech")!
     static let multicallAddress = "0xcA11bde05977b3631167028862bE2a173976CA11"
     static let contractAddress = "0x0e91460d6823c711643e650a9a4c0cc21de41614"
+    /// The marketplace contract tokens move through when they are listed or bought.
+    static let marketplaceAddress = "0xa7fd99748ce527eadc0bdac60cba8a4ef4090f7c"
 
     private static let chunkSize = 1200
     private static let parallel = 4
@@ -87,8 +89,10 @@ actor ChainClient {
         }
 
         guard !map.isEmpty else { throw ChainError.unreadable }
+        let previous = cachedOwners.isEmpty ? (Self.restoreCache()?.map ?? [:]) : cachedOwners
         cachedOwners = map
         cachedAt = Date()
+        Self.record(eventsFrom: previous, to: map)
         Self.persistCache(map)
         return map
     }
@@ -100,6 +104,12 @@ actor ChainClient {
         let result = try await Self.ethCall(to: Self.contractAddress, data: calldata)
         guard let bytes = Self.hexBytes(result), bytes.count >= 32 else { throw ChainError.unreadable }
         return "0x" + bytes.suffix(20).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// Ownership changes observed between sweeps, newest first. The chain only tells us
+    /// who holds a token now, so a move is dated by the moment the sweep noticed it.
+    func recentEvents() -> [OwnershipEvent] {
+        Self.loadEvents()
     }
 
     // MARK: - Sweep
@@ -292,6 +302,44 @@ actor ChainClient {
             if let id = Int(key) { map[id] = value }
         }
         return (map, file.at)
+    }
+
+    private static func record(eventsFrom previous: [Int: String], to current: [Int: String]) {
+        guard !previous.isEmpty, !current.isEmpty else { return }
+        var events = loadEvents()
+        let now = Date()
+        var added = 0
+        for (tokenID, owner) in current {
+            guard let before = previous[tokenID], before.lowercased() != owner.lowercased() else { continue }
+            events.insert(OwnershipEvent(tokenID: tokenID,
+                                         from: before.lowercased(),
+                                         to: owner.lowercased(),
+                                         at: now), at: 0)
+            added += 1
+        }
+        guard added > 0 else { return }
+        if events.count > 300 { events = Array(events.prefix(300)) }
+        saveEvents(events)
+    }
+
+    private static var eventsURL: URL? {
+        guard let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+            return nil
+        }
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder.appendingPathComponent("tapenft-events.json")
+    }
+
+    static func loadEvents() -> [OwnershipEvent] {
+        guard let url = eventsURL,
+              let data = try? Data(contentsOf: url),
+              let events = try? JSONDecoder().decode([OwnershipEvent].self, from: data) else { return [] }
+        return events
+    }
+
+    private static func saveEvents(_ events: [OwnershipEvent]) {
+        guard let url = eventsURL, let data = try? JSONEncoder().encode(events) else { return }
+        try? data.write(to: url, options: .atomic)
     }
 
     private static func persistCache(_ map: [Int: String]) {

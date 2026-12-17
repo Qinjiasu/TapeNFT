@@ -1,18 +1,21 @@
 import SwiftUI
 
-/// Recent market movement: completed sales and the freshest asks. Both are read-only
-/// lists, and every address in them opens the holdings lookup.
+/// Recent movement, read-only: the freshest asks from the public market feed, and the
+/// ownership changes the app has seen between its own chain sweeps.
+///
+/// A sweep answers “who holds it now”, never “when did it move”, so a move is dated by the
+/// sweep that spotted it and is never dressed up with a price the chain does not carry.
 struct ActivityView: View {
     enum Mode: String, CaseIterable, Identifiable {
-        case sales
         case newest
+        case moves
 
         var id: String { rawValue }
 
         var label: String {
             switch self {
-            case .sales: return String(localized: "Sales")
-            case .newest: return String(localized: "New listings")
+            case .newest: return String(localized: "Newest asks")
+            case .moves: return String(localized: "Ownership moves")
             }
         }
     }
@@ -20,8 +23,10 @@ struct ActivityView: View {
     @EnvironmentObject private var market: MarketStore
     @EnvironmentObject private var router: AppRouter
 
-    @State private var mode: Mode = .sales
+    @State private var mode: Mode = .newest
     @State private var detail: TokenRecord?
+    @State private var events: [OwnershipEvent] = []
+    @State private var chainBusy = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -29,42 +34,20 @@ struct ActivityView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 10) {
                     segmented
-                    if market.snapshot == nil {
-                        if market.isLoading {
-                            ProgressView().frame(maxWidth: .infinity).padding(.vertical, 40)
-                        } else {
-                            EmptyNote(symbol: "antenna.radiowaves.left.and.right.slash",
-                                      title: String(localized: "No market data yet"),
-                                      message: market.lastError ?? String(localized: "Pull down to try again."))
-                        }
-                    } else if rows.isEmpty {
-                        EmptyNote(symbol: "clock.arrow.circlepath",
-                                  title: String(localized: "Nothing here yet"),
-                                  message: String(localized: "The feed refreshes every time you pull down."))
-                    } else {
-                        ForEach(rows) { row in
-                            ActivityRow(row: row, mode: mode) {
-                                open(row.row)
-                            } onAddress: { address in
-                                router.showHoldings(of: address)
-                            }
-                        }
-                    }
-
-                    Text("Sales come from the public OKX Web3 feed; ownership comes from the X Layer chain. Addresses open a read-only holdings lookup.")
-                        .font(Theme.text(9.5))
-                        .foregroundStyle(Theme.dim)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 4)
+                    content
+                    footnote
                 }
                 .padding(.horizontal, 14)
                 .padding(.bottom, 24)
             }
-            .refreshable { await market.refresh(force: true) }
+            .refreshable { await reload(force: true) }
         }
         .background(Theme.bg.ignoresSafeArea())
         .task {
             if market.snapshot == nil { await market.refresh() }
+        }
+        .task(id: mode) {
+            if mode == .moves { await loadEvents() }
         }
         .sheet(item: $detail) { token in
             TokenDetailView(token: token, listing: market.listing(token.id))
@@ -73,13 +56,15 @@ struct ActivityView: View {
         }
     }
 
+    // MARK: - Header
+
     private var header: some View {
         HStack(alignment: .center, spacing: 9) {
             VStack(alignment: .leading, spacing: 1) {
                 Text("Activity")
                     .font(Theme.display(17, weight: .heavy))
                     .foregroundStyle(Theme.ink)
-                Text("Completed sales and the newest asks")
+                Text("Fresh asks and observed ownership moves")
                     .font(Theme.text(9.5, weight: .medium))
                     .foregroundStyle(Theme.muted)
             }
@@ -118,113 +103,200 @@ struct ActivityView: View {
         }
     }
 
-    private var rows: [Row] {
-        guard let snapshot = market.snapshot else { return [] }
+    // MARK: - Content
+
+    @ViewBuilder
+    private var content: some View {
         switch mode {
-        case .sales:
-            return snapshot.sales.map { sale in
-                let token = RarityTable.shared.token(sale.tokenID)
-                return Row(id: sale.id,
-                           row: .sale(sale),
-                           token: token,
-                           title: "＃\(sale.tokenID)",
-                           price: Fmt.price(sale.price, sale.currency),
-                           time: sale.time,
-                           address: sale.buyer,
-                           thumb: sale.thumb,
-                           tier: token?.tier ?? .common)
-            }
         case .newest:
-            return snapshot.freshest.map { listing in
-                let token = RarityTable.shared.token(listing.id)
-                return Row(id: "new-\(listing.id)-\(listing.listedAt)",
-                           row: .listing(listing),
-                           token: token,
-                           title: "＃\(listing.id)",
-                           price: Fmt.price(listing.price, listing.currency),
-                           time: listing.listedAt,
-                           address: "",
-                           thumb: listing.thumb,
-                           tier: token?.tier ?? .common)
+            newestSection
+        case .moves:
+            movesSection
+        }
+    }
+
+    private var newestSection: some View {
+        Group {
+            if market.snapshot == nil {
+                if market.isLoading {
+                    ProgressView().frame(maxWidth: .infinity).padding(.vertical, 40)
+                } else {
+                    EmptyNote(symbol: "antenna.radiowaves.left.and.right.slash",
+                              title: String(localized: "No market data yet"),
+                              message: market.lastError ?? String(localized: "Pull down to try again."))
+                }
+            } else if let snapshot = market.snapshot, snapshot.freshest.isEmpty {
+                EmptyNote(symbol: "clock.arrow.circlepath",
+                          title: String(localized: "Nothing listed yet"))
+            } else if let snapshot = market.snapshot {
+                ForEach(snapshot.freshest) { listing in
+                    NewestRow(listing: listing, tier: RarityTable.shared.token(listing.id)?.tier ?? .common) {
+                        detail = RarityTable.shared.token(listing.id)
+                        Haptics.tap()
+                    }
+                }
             }
         }
     }
 
-    struct Row: Identifiable {
-        enum Kind {
-            case sale(SaleRow)
-            case listing(Listing)
+    private var movesSection: some View {
+        Group {
+            if chainBusy && events.isEmpty {
+                VStack(spacing: 8) {
+                    ProgressView()
+                    Text("Sweeping all 7,000 tokens…")
+                        .font(Theme.text(10.5))
+                        .foregroundStyle(Theme.muted)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 36)
+            } else if events.isEmpty {
+                EmptyNote(symbol: "arrow.left.arrow.right",
+                          title: String(localized: "No moves observed yet"),
+                          message: String(localized: "The app compares each ownership sweep with the one before it. The first sweep only records who holds what — a change shows up after the next one."))
+            } else {
+                ForEach(events) { event in
+                    MoveRow(event: event,
+                            tier: RarityTable.shared.token(event.tokenID)?.tier ?? .common) { address in
+                        router.showHoldings(of: address)
+                    } onOpen: {
+                        detail = RarityTable.shared.token(event.tokenID)
+                        Haptics.tap()
+                    }
+                }
+            }
         }
-
-        let id: String
-        let row: Kind
-        let token: TokenRecord?
-        let title: String
-        let price: String
-        let time: Int
-        let address: String
-        let thumb: URL?
-        let tier: Tier
     }
 
-    private func open(_ kind: Row.Kind) {
-        switch kind {
-        case .sale(let sale):
-            if let token = RarityTable.shared.token(sale.tokenID) {
-                detail = token
-            }
-        case .listing(let listing):
-            if let token = RarityTable.shared.token(listing.id) {
-                detail = token
-            }
-        }
-        Haptics.tap()
+    private var footnote: some View {
+        Text("Asks come from the public OKX Web3 feed; ownership comes from the X Layer chain. Tap an address to look up what that wallet holds — read-only, no wallet connection.")
+            .font(Theme.text(9.5))
+            .foregroundStyle(Theme.dim)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 4)
+    }
+
+    // MARK: - Work
+
+    private func reload(force: Bool) async {
+        await market.refresh(force: force)
+        if mode == .moves { await loadEvents() }
+    }
+
+    private func loadEvents() async {
+        chainBusy = true
+        _ = try? await ChainClient.shared.ownerMap()
+        events = await ChainClient.shared.recentEvents()
+        chainBusy = false
     }
 }
 
-/// One row of the feed.
-private struct ActivityRow: View {
-    let row: ActivityView.Row
-    let mode: ActivityView.Mode
+/// One fresh ask.
+private struct NewestRow: View {
+    let listing: Listing
+    let tier: Tier
     var onOpen: () -> Void
+
+    var body: some View {
+        Button(action: onOpen) {
+            HStack(spacing: 10) {
+                ZStack {
+                    Rectangle().fill(Theme.card3)
+                    TokenArtwork(tokenID: listing.id, tier: tier, thumb: listing.thumb, maxPixel: 200)
+                }
+                .frame(width: 46, height: 46)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .stroke(Theme.tier(tier).opacity(0.3), lineWidth: 1)
+                )
+
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text("＃\(listing.id)")
+                            .font(Theme.mono(12, weight: .bold))
+                            .foregroundStyle(Theme.ink)
+                        Text(Fmt.price(listing.price, listing.currency))
+                            .font(Theme.mono(11.5, weight: .bold))
+                            .foregroundStyle(Theme.accent2)
+                        Spacer(minLength: 0)
+                    }
+                    HStack(spacing: 6) {
+                        TierBadge(text: tier.avatarName, tier: tier, compact: true)
+                        if listing.nand > 0 {
+                            Text("NAND \(listing.nand)")
+                                .font(Theme.mono(9, weight: .semibold))
+                                .foregroundStyle(Theme.muted)
+                        }
+                        Spacer(minLength: 0)
+                        Text(Fmt.ago(ms: listing.listedAt))
+                            .font(Theme.text(9.5, weight: .medium))
+                            .foregroundStyle(Theme.muted)
+                    }
+                }
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 9)
+            .background(RoundedRectangle(cornerRadius: 13, style: .continuous).fill(Theme.card))
+            .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous).stroke(Theme.line, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// One ownership change between two sweeps.
+private struct MoveRow: View {
+    let event: OwnershipEvent
+    let tier: Tier
     var onAddress: (String) -> Void
+    var onOpen: () -> Void
+
+    private var kindLabel: String {
+        guard event.touchedMarket else { return String(localized: "Wallet to wallet") }
+        let market = ChainClient.marketplaceAddress.lowercased()
+        return event.to == market ? String(localized: "Listed on the market") : String(localized: "Bought on the market")
+    }
 
     var body: some View {
         HStack(spacing: 10) {
             Button(action: onOpen) {
                 ZStack {
                     Rectangle().fill(Theme.card3)
-                    TokenArtwork(tokenID: row.token?.id ?? 0, tier: row.tier, thumb: row.thumb, maxPixel: 200)
+                    TokenArtwork(tokenID: event.tokenID, tier: tier, maxPixel: 120)
                 }
                 .frame(width: 46, height: 46)
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(Theme.tier(row.tier).opacity(0.3), lineWidth: 1)
+                        .stroke(Theme.tier(tier).opacity(0.3), lineWidth: 1)
                 )
             }
             .buttonStyle(.plain)
 
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 5) {
-                    Text(row.title)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text("＃\(event.tokenID)")
                         .font(Theme.mono(12, weight: .bold))
                         .foregroundStyle(Theme.ink)
-                    Text(row.price)
-                        .font(Theme.mono(11.5, weight: .bold))
-                        .foregroundStyle(Theme.accent2)
-                }
-                HStack(spacing: 6) {
-                    Text(mode == .sales ? String(localized: "Buyer") : String(localized: "Listed"))
-                        .font(Theme.text(9, weight: .semibold))
-                        .foregroundStyle(Theme.dim)
-                    if mode == .sales, !row.address.isEmpty {
-                        AddressChip(address: row.address) { onAddress(row.address) }
-                    }
+                    Text(kindLabel)
+                        .font(Theme.text(9, weight: .bold))
+                        .foregroundStyle(event.touchedMarket ? Theme.accent2 : Theme.muted)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 1.5)
+                        .background(Capsule().fill(event.touchedMarket ? Theme.accent.opacity(0.12) : Theme.card3))
                     Spacer(minLength: 0)
-                    Text(Fmt.ago(ms: row.time))
-                        .font(Theme.text(9.5, weight: .medium))
-                        .foregroundStyle(Theme.muted)
+                    Text(Fmt.ago(ms: Int(event.at.timeIntervalSince1970 * 1000)))
+                        .font(Theme.text(9, weight: .medium))
+                        .foregroundStyle(Theme.dim)
+                }
+
+                HStack(spacing: 5) {
+                    AddressChip(address: event.from) { onAddress(event.from) }
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(Theme.dim)
+                    AddressChip(address: event.to) { onAddress(event.to) }
+                    Spacer(minLength: 0)
                 }
             }
         }

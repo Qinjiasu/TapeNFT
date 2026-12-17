@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Preview + share for the whole-board floor poster.
 struct FloorBoardSheet: View {

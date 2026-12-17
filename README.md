@@ -35,7 +35,14 @@ xcodegen generate
 open TapeNFT.xcodeproj        # Signing & Capabilities 里选 Team A24PNS4YTS
 ```
 
-纯编译校验（不需要证书，CI 用的就是这条）：
+静态自检（不需要 Xcode，先跑这两条）：
+
+```bash
+python3 ../_checks/swiftcheck.py $(find Sources -name "*.swift")   # tree-sitter 语法：0 错误
+python3 scripts/symbol_check.py                                    # 符号 / 本地化键交叉检查
+```
+
+纯编译校验（需要 Mac 或 CI，不需要证书）：
 
 ```bash
 xcodebuild build -project TapeNFT.xcodeproj -scheme TapeNFT \

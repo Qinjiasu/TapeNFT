@@ -40,22 +40,26 @@ final class MarketStore: ObservableObject {
         isLoading = true
         lastError = nil
 
-        let task = Task { @MainActor [weak self] in
-            guard let self else { return }
-            do {
-                async let asks = self.client.buyNow()
-                async let sales = self.client.recentSales()
-                let listings = try await asks
-                let sold = (try? await sales) ?? []
-                self.snapshot = self.build(listings: listings, sales: sold)
-                self.isLoading = false
-            } catch {
-                self.isLoading = false
-                self.lastError = error.localizedDescription
-            }
+        let task = Task { [weak self] in
+            await self?.load()
         }
         loadTask = task
         await task.value
+    }
+
+    /// One read of the market: asks and sales together, then the snapshot.
+    private func load() async {
+        do {
+            async let asks = client.buyNow()
+            async let sales = client.recentSales()
+            let listings = try await asks
+            let sold = (try? await sales) ?? []
+            snapshot = build(listings: listings, sales: sold)
+            isLoading = false
+        } catch {
+            isLoading = false
+            lastError = error.localizedDescription
+        }
     }
 
     // MARK: - Building

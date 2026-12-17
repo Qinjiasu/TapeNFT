@@ -65,7 +65,7 @@ final class AppearanceStore: ObservableObject {
 }
 
 private struct AppearanceModifier: ViewModifier {
-    @EnvironmentObject private var appearance: AppearanceStore
+    @ObservedObject private var appearance = AppearanceStore.shared
 
     func body(content: Content) -> some View {
         content.preferredColorScheme(appearance.colorScheme)

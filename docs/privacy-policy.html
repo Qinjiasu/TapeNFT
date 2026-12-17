@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-title-zh="隐私政策 · Tape NFT" data-title-en="Privacy Policy · Tape NFT">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -124,6 +124,9 @@
       if (value !== null) el.textContent = value;
     });
     document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
     btn.textContent = lang === 'zh' ? 'EN' : '中文';
     try { localStorage.setItem('tapenft.lang', lang); } catch (e) {}
   }
